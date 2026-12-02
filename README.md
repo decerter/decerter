@@ -146,11 +146,11 @@ What decerter adds: editing TLS traffic without a CA, by sealing changed records
 
 | TLS library | Versions | Status |
 |---|---|---|
-| OpenSSL 3 (`libssl.so.3`), Linux amd64 | 3.6.2 (Debian forky); distribution builds 3.0.13 (Ubuntu 24.04), 3.5.7 (Debian 13), 3.5.7 (Parrot 7.4, `parrotsec/core`), 3.5.8 (AlmaLinux 10, FIPS), 3.5.9 (Fedora 45 `openssl3-libs`), 3.6.5 (Kali rolling 2026.3, `kalilinux/kali-rolling`), 3.6.5 (BlackArch on Arch, `blackarchlinux/blackarch`) | tested |
-| OpenSSL 4 (`libssl.so.4`), Linux amd64 | 4.0.3 (Fedora 45's default, also next to `openssl3-libs` 3.5.9 with both hooked at once); 4.1.0 built from upstream's release tarball (the e2e image of `test/e2e/assets/openssl-4.1.0.Dockerfile`) | tested |
-| OpenSSL 3 and 4, Linux amd64 | every other release 3.0.0–3.6.5 and 4.0.0–4.1.0 (offsets generated from each release's source) | built, untested |
+| OpenSSL 3 (`libssl.so.3`), Linux amd64 | 3.6.2 (Debian forky); distribution builds 3.0.13 (Ubuntu 24.04), 3.5.7 (Debian 13), 3.5.7 (Parrot 7.4, `parrotsec/core`), 3.5.8 (AlmaLinux 10, FIPS), 3.5.9 (Fedora 45 `openssl3-libs`), 3.5.10 (BlackArch on Arch, `blackarchlinux/blackarch` with `openssl-3`), 3.6.5 (Kali rolling 2026.3, `kalilinux/kali-rolling`) | tested |
+| OpenSSL 4 (`libssl.so.4`), Linux amd64 | 4.0.3 (Fedora 45's default, also next to `openssl3-libs` 3.5.9 with both hooked at once); 4.1.0 (BlackArch on Arch, `blackarchlinux/blackarch`); 4.1.0 built from upstream's release tarball (the e2e image of `test/e2e/assets/openssl-4.1.0.Dockerfile`) | tested |
+| OpenSSL 3 and 4, Linux amd64 | every other release 3.0.0–3.6.5 and 4.0.0–4.1.1 (offsets generated from each release's source) | built, untested |
 | OpenSSL 3 and 4, Linux arm64 | distribution builds on Debian 13 arm64 (2026-11-14): 3.0.13 (Ubuntu 24.04), 3.5.7 (Debian 13, the host and `debian:13`), 3.5.7 (Parrot), 3.5.8 (AlmaLinux 10), 3.6.5 (Kali rolling), 4.0.3 (Fedora 45) and 3.5.9 (Fedora 45 `openssl3-libs`) | tested |
-| OpenSSL 3 and 4, Linux arm64 | every other release 3.0.0–3.6.5 and 4.0.0–4.1.0 | built, untested |
+| OpenSSL 3 and 4, Linux arm64 | every other release 3.0.0–3.6.5 and 4.0.0–4.1.1 | built, untested |
 | OpenSSL 1.1, LibreSSL, GnuTLS, NSS, rustls, Go's `crypto/tls`, other statically linked TLS on Linux | | unsupported |
 | Conscrypt (Android's platform TLS: Java and Kotlin apps) | Android 15, x86_64; Android 15, arm64 (emulator, 2026-11-14) | tested |
 | Conscrypt | Android 16 and 17 offsets | built, untested |

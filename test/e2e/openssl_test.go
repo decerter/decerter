@@ -79,7 +79,7 @@ const (
 
 var (
 	// Fedora 45 ships OpenSSL 4.0 as libssl.so.4, its OpenSSL 3 is the openssl3-libs compat package; Kali, Parrot and BlackArch (Arch) are the pentest
-	// distributions, BlackArch is published for amd64 only
+	// distributions, BlackArch is published for amd64 only and follows Arch, whose openssl is 4.1 (libssl.so.4) with OpenSSL 3 in the openssl-3 compat package
 	distroImages = []distroImage{
 		{Name: "ubuntu-24.04", Image: "ubuntu:24.04", Base: "", Build: "", Dockerfile: "", Libssl: "libssl.so.3", Architectures: nil, IsMatrix: false},
 		{Name: "debian-13", Image: "debian:13", Base: "", Build: "", Dockerfile: "", Libssl: "libssl.so.3", Architectures: nil, IsMatrix: false},
@@ -88,7 +88,8 @@ var (
 		{Name: "almalinux-10", Image: "almalinux:10", Base: "", Build: "", Dockerfile: "", Libssl: "libssl.so.3", Architectures: nil, IsMatrix: false},
 		{Name: "kali-rolling", Image: "kalilinux/kali-rolling", Base: "", Build: "", Dockerfile: "", Libssl: "libssl.so.3", Architectures: nil, IsMatrix: false},
 		{Name: "parrot-core", Image: "parrotsec/core", Base: "", Build: "", Dockerfile: "", Libssl: "libssl.so.3", Architectures: nil, IsMatrix: false},
-		{Name: "blackarch", Image: "blackarchlinux/blackarch", Base: "", Build: "", Dockerfile: "", Libssl: "libssl.so.3", Architectures: []string{"amd64"}, IsMatrix: false},
+		{Name: "blackarch", Image: "blackarchlinux/blackarch", Base: "", Build: "", Dockerfile: "", Libssl: "libssl.so.4", Architectures: []string{"amd64"}, IsMatrix: false},
+		{Name: "blackarch-openssl3", Image: "decerter-e2e/blackarch-openssl3", Base: "blackarchlinux/blackarch", Build: "RUN [ -e /usr/lib/libssl.so.3 ] || (pacman -Syu --noconfirm --needed openssl-3 && rm -rf /var/cache/pacman/pkg/*)", Dockerfile: "", Libssl: "libssl.so.3", Architectures: []string{"amd64"}, IsMatrix: false},
 		// upstream's newest release, built from its tarball
 		{Name: "openssl-4.1.0", Image: "decerter-e2e/openssl-4.1.0", Base: "debian:13", Build: "", Dockerfile: "openssl-4.1.0.Dockerfile", Libssl: "libssl.so.4", Architectures: nil, IsMatrix: true},
 	}

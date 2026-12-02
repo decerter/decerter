@@ -170,6 +170,14 @@ func TestGetOffsetPositive(state *testing.T) {
 	offset410.ServerAppTrafficSecret = 0x804
 	offset410.HandshakeSecret = 0x604
 	offset410.HandshakeTrafficHash = 0x784
+	// 4.1.1 grew the connection before s3 by 8 bytes
+	offset411 := offset410
+	offset411.ClientRandom = 0x198
+	offset411.Session = 0x950
+	offset411.ClientAppTrafficSecret = 0x7cc
+	offset411.ServerAppTrafficSecret = 0x80c
+	offset411.HandshakeSecret = 0x60c
+	offset411.HandshakeTrafficHash = 0x78c
 	positiveCases := []struct {
 		Version      string
 		Architecture string
@@ -179,6 +187,8 @@ func TestGetOffsetPositive(state *testing.T) {
 		{Version: "3.6.2", Architecture: "arm64", Expected: offset362},
 		// 3.5.x and 3.6.x share one layout
 		{Version: "3.5.0", Architecture: "amd64", Expected: offset362},
+		// Arch's openssl-3 compat package, BlackArch's OpenSSL 3
+		{Version: "3.5.10", Architecture: "amd64", Expected: offset362},
 		// the first and the last release of a range, and the withdrawn 3.0.6 inside one
 		{Version: "3.0.0", Architecture: "amd64", Expected: offset30},
 		{Version: "3.0.6", Architecture: "amd64", Expected: offset30},
@@ -187,8 +197,11 @@ func TestGetOffsetPositive(state *testing.T) {
 		// OpenSSL 4.0 (libssl.so.4) kept the 3.5 layout, Fedora 45's 4.0.3 checked in stage 38; 4.1 moved everything from s3 on
 		{Version: "4.0.0", Architecture: "amd64", Expected: offset362},
 		{Version: "4.0.3", Architecture: "arm64", Expected: offset362},
+		{Version: "4.0.4", Architecture: "amd64", Expected: offset362},
 		{Version: "4.1.0", Architecture: "amd64", Expected: offset410},
 		{Version: "4.1.0", Architecture: "arm64", Expected: offset410},
+		{Version: "4.1.1", Architecture: "amd64", Expected: offset411},
+		{Version: "4.1.1", Architecture: "arm64", Expected: offset411},
 	}
 
 	for _, positive := range positiveCases {
@@ -227,10 +240,10 @@ func TestGetOffsetNegative(state *testing.T) {
 		{Version: "3.6.99", Architecture: "amd64", Err: openssl.ErrUnknownVersion, Message: "nearest known version is 3.6.5"},
 		{Version: "3.7.0", Architecture: "arm64", Err: openssl.ErrUnknownVersion, Message: "nearest known version is 3.6.5"},
 		// unknown 4.x: a patch release after the 4.0 range, a series after the table, a major after it
-		{Version: "4.0.4", Architecture: "amd64", Err: openssl.ErrUnknownVersion, Message: "4.0.4 on amd64, the nearest known version is 4.0.3, run make generate-openssl-offsets"},
-		{Version: "4.0.99", Architecture: "arm64", Err: openssl.ErrUnknownVersion, Message: "nearest known version is 4.0.3"},
-		{Version: "4.2.0", Architecture: "amd64", Err: openssl.ErrUnknownVersion, Message: "nearest known version is 4.1.0"},
-		{Version: "5.0.0", Architecture: "amd64", Err: openssl.ErrUnknownVersion, Message: "nearest known version is 4.1.0"},
+		{Version: "4.0.5", Architecture: "amd64", Err: openssl.ErrUnknownVersion, Message: "4.0.5 on amd64, the nearest known version is 4.0.4, run make generate-openssl-offsets"},
+		{Version: "4.0.99", Architecture: "arm64", Err: openssl.ErrUnknownVersion, Message: "nearest known version is 4.0.4"},
+		{Version: "4.2.0", Architecture: "amd64", Err: openssl.ErrUnknownVersion, Message: "nearest known version is 4.1.1"},
+		{Version: "5.0.0", Architecture: "amd64", Err: openssl.ErrUnknownVersion, Message: "nearest known version is 4.1.1"},
 		{Version: "1.1.1", Architecture: "amd64", Err: openssl.ErrUnknownVersion, Message: "nearest known version is 3.0.0"},
 		{Version: "3.0.23", Architecture: "amd64", Err: openssl.ErrUnknownVersion, Message: "3.0.23 on amd64, the nearest known version is 3.0.22, run make generate-openssl-offsets"},
 		// not x.y.z, no nearest version
@@ -331,7 +344,7 @@ func TestInspectNegative(state *testing.T) {
 		Err       error
 		Message   string
 	}{
-		{Libcrypto: libcrypto, Version: "4.0.9", Err: openssl.ErrUnknownVersion, Message: "4.0.9 on amd64, the nearest known version is 4.0.3"},
+		{Libcrypto: libcrypto, Version: "4.0.9", Err: openssl.ErrUnknownVersion, Message: "4.0.9 on amd64, the nearest known version is 4.0.4"},
 		{Libcrypto: filepath.Join(state.TempDir(), "libcrypto.so.4"), Version: "", Err: openssl.ErrOpenLibrary, Message: "libcrypto.so.4"},
 	}
 
