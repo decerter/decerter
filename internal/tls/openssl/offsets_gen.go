@@ -4,7 +4,7 @@
 
 package openssl
 
-// 76 releases from 3.0.0 to 4.1.0, each range spans the releases from First to Last that follow each other
+// 79 releases from 3.0.0 to 4.1.1, each range spans the releases from First to Last that follow each other
 // tags without a release (withdrawn), not probed: 3.0.6
 var offsets = map[string][]offsetRange{
 	"amd64": {
@@ -210,7 +210,7 @@ var offsets = map[string][]offsetRange{
 		},
 		{
 			First: "3.5.0",
-			Last:  "3.5.9",
+			Last:  "3.5.10",
 			Offset: Offset{
 				HasType:                true,
 				Type:                   0x0,
@@ -250,7 +250,7 @@ var offsets = map[string][]offsetRange{
 		},
 		{
 			First: "4.0.0",
-			Last:  "4.0.3",
+			Last:  "4.0.4",
 			Offset: Offset{
 				HasType:                true,
 				Type:                   0x0,
@@ -284,6 +284,26 @@ var offsets = map[string][]offsetRange{
 				ServerAppTrafficSecret: 0x804,
 				HandshakeSecret:        0x604,
 				HandshakeTrafficHash:   0x784,
+				SessionCipher:          0x2f8,
+				CipherId:               0x18,
+			},
+		},
+		{
+			First: "4.1.1",
+			Last:  "4.1.1",
+			Offset: Offset{
+				HasType:                true,
+				Type:                   0x0,
+				SSLConnection:          0x0,
+				Version:                0x48,
+				ClientRandom:           0x198,
+				Session:                0x950,
+				MasterKey:              0x50,
+				MasterKeyLength:        0x8,
+				ClientAppTrafficSecret: 0x7cc,
+				ServerAppTrafficSecret: 0x80c,
+				HandshakeSecret:        0x60c,
+				HandshakeTrafficHash:   0x78c,
 				SessionCipher:          0x2f8,
 				CipherId:               0x18,
 			},
@@ -492,7 +512,7 @@ var offsets = map[string][]offsetRange{
 		},
 		{
 			First: "3.5.0",
-			Last:  "3.5.9",
+			Last:  "3.5.10",
 			Offset: Offset{
 				HasType:                true,
 				Type:                   0x0,
@@ -532,7 +552,7 @@ var offsets = map[string][]offsetRange{
 		},
 		{
 			First: "4.0.0",
-			Last:  "4.0.3",
+			Last:  "4.0.4",
 			Offset: Offset{
 				HasType:                true,
 				Type:                   0x0,
@@ -566,6 +586,26 @@ var offsets = map[string][]offsetRange{
 				ServerAppTrafficSecret: 0x804,
 				HandshakeSecret:        0x604,
 				HandshakeTrafficHash:   0x784,
+				SessionCipher:          0x2f8,
+				CipherId:               0x18,
+			},
+		},
+		{
+			First: "4.1.1",
+			Last:  "4.1.1",
+			Offset: Offset{
+				HasType:                true,
+				Type:                   0x0,
+				SSLConnection:          0x0,
+				Version:                0x48,
+				ClientRandom:           0x198,
+				Session:                0x950,
+				MasterKey:              0x50,
+				MasterKeyLength:        0x8,
+				ClientAppTrafficSecret: 0x7cc,
+				ServerAppTrafficSecret: 0x80c,
+				HandshakeSecret:        0x60c,
+				HandshakeTrafficHash:   0x78c,
 				SessionCipher:          0x2f8,
 				CipherId:               0x18,
 			},
