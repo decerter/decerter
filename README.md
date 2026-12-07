@@ -1,9 +1,13 @@
 <p align="center"><img src="docs/logo.svg" alt="decerter" width="440"></p>
 
 # decerter
+[![M8ven Score](https://m8ven.ai/badge/mcp/decerter-decerter-fdcmux?v=4a90962ab0732058a492fa1fc91ce238)](https://m8ven.ai/mcp/decerter-decerter-fdcmux?s=readme)
+
 An eBPF intercepting proxy that reads and edits the live TCP, UDP, TLS and DTLS traffic of selected local processes, with no CA certificate and no change to the app.
 
 decerter picks the sockets of one user, one process or one Android app with eBPF cgroup hooks and sends them through a proxy on `lo`, while a uprobe on the app's TLS library reads the session keys. With those keys decerter decrypts every TLS record and, when you edit one, encrypts it again with the same keys, so the app keeps talking to the real server over the real certificate. It runs as root on Linux 6.6 or newer and on rooted Android 15 or newer, and comes with a capture mode for Wireshark, a control API, a minimal web UI, an MCP server and packet decoders that show a payload as a tree of fields (DNS, gRPC and protobuf, the TLS handshake with JA3 and JA4, WebSocket).
+
+[![decerter in 2 minutes: read and edit HTTPS without a CA certificate](https://img.youtube.com/vi/sCLWJoDx8rw/maxresdefault.jpg)](https://youtu.be/sCLWJoDx8rw)
 
 **Docs:** [filter language](docs/filter.md) · [control API](docs/api.md) · [HTTP layer](docs/http.md) · [capture](docs/capture.md) · [decoders](docs/decode.md) · [web UI](docs/ui.md) · [MCP](docs/mcp.md) · [Android](docs/android.md) · [building and testing](docs/development.md)
 
